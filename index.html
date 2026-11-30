@@ -1,0 +1,710 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AUTO AUCTION — Elektron Avto Raqam Tanlash Platformasi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <!-- TOP UTILITY BAR -->
+  <div class="top-utility">
+    <div class="container utility-inner">
+      <div class="utility-left">
+        <span class="gov-badge">O‘ZBEKISTON RESPUBLIKASI • ELEKTRON AUKSION DEMO</span>
+        <span class="utility-note">Haqiqiy real vaqtli davlat tizimi emas — frontend simulyatsiya</span>
+      </div>
+      <div class="utility-right">
+        <button type="button" class="link-btn" id="openPaymentTopBtn">To‘lov usullari (Demo)</button>
+        <span class="divider-dot">•</span>
+        <button type="button" class="link-btn" id="openAdminTopBtn">Admin Panel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN NAVBAR -->
+  <header class="navbar" id="navbar">
+    <div class="container nav-inner">
+      <a href="#home" class="brand-logo" aria-label="AUTO AUCTION Bosh sahifa">
+        <span class="logo-mark">
+          <span class="logo-uz">UZ</span>
+          <span class="logo-plate-mini">01 | A 777 AA</span>
+        </span>
+        <span class="logo-text-group">
+          <strong class="logo-title">AUTO AUCTION</strong>
+          <small class="logo-sub">DAVLAT RAQAMLARI</small>
+        </span>
+      </a>
+
+      <nav class="nav-links" id="navLinks" aria-label="Asosiy menyu">
+        <a href="#home" class="nav-link active">Bosh sahifa</a>
+        <a href="#catalog" class="nav-link">Raqamlar katalogi</a>
+        <a href="#auctions" class="nav-link">Auksionlar</a>
+        <a href="#constructor" class="nav-link">Konstruktor</a>
+        <a href="#rules" class="nav-link">Auksion qoidalari</a>
+        <a href="#about" class="nav-link">Biz haqimizda</a>
+        <a href="#contact" class="nav-link">Aloqa</a>
+      </nav>
+
+      <div class="nav-actions" id="navAuthActions">
+        <button type="button" class="btn btn-ghost btn-sm" id="loginOpenBtn">Kirish</button>
+        <button type="button" class="btn btn-gold btn-sm" id="registerOpenBtn">Ro‘yxatdan o‘tish</button>
+      </div>
+
+      <div class="nav-user-actions hidden" id="navLoggedActions">
+        <button type="button" class="btn btn-outline-light btn-sm" id="openCabinetBtn">
+          <span id="navUserName">Foydalanuvchi</span>
+          <span class="badge-count" id="navBidsCount">0</span>
+        </button>
+        <button type="button" class="btn btn-ghost btn-sm" id="logoutBtn">Chiqish</button>
+      </div>
+
+      <button type="button" class="hamburger" id="hamburgerBtn" aria-label="Menyuni ochish" aria-expanded="false">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="hero" id="home">
+    <div class="hero-backdrop"></div>
+    <div class="container hero-grid">
+      <div class="hero-content">
+        <div class="hero-pill">
+          <span class="pulse-dot"></span>
+          <span>O‘zbekiston avto raqamlari elektron auksioni</span>
+        </div>
+        <h1 class="hero-title">O‘ZINGIZ ISTAGAN AVTOMOBIL RAQAMINI TANLANG!</h1>
+        <p class="hero-subtitle">
+          Eng yaxshi davlat raqamlarini tanlang, auksionda qatnashing va orzuingizdagi raqamga ega bo‘ling.
+        </p>
+        <div class="hero-cta-group">
+          <a href="#catalog" class="btn btn-gold btn-lg">Raqamlarni ko‘rish</a>
+          <a href="#auctions" class="btn btn-outline-light btn-lg">Auksionda qatnashish</a>
+        </div>
+
+        <div class="hero-highlights">
+          <div class="hero-highlight-item">
+            <strong>12 Viloyat + Toshkent</strong>
+            <span>Barcha hudud kodlari</span>
+          </div>
+          <div class="hero-highlight-item">
+            <strong>Shaffof Demo Auksion</strong>
+            <span>Jonli taymer va takliflar</span>
+          </div>
+          <div class="hero-highlight-item">
+            <strong>4 To‘lov Tizimi</strong>
+            <span>Click, Payme, Uzum, Karta</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-visual">
+        <div class="hero-car-frame">
+          <img
+            src="https://images.unsplash.com/photo-1617531653332-bd46c24f2068?auto=format&fit=crop&w=1200&q=80"
+            alt="Zamonaviy qora avtomobil davlat raqami bilan"
+            class="hero-car-img"
+          />
+          <div class="hero-overlay-card">
+            <div class="hero-overlay-label">TANLANGAN PREM-LOT</div>
+            <div class="uz-plate uz-plate-sm" aria-label="01 A 777 AA">
+              <div class="uz-plate-left">
+                <span class="uz-flag-bar">
+                  <i class="f-blue"></i>
+                  <i class="f-white"></i>
+                  <i class="f-green"></i>
+                </span>
+                <span class="uz-code-text">UZ</span>
+              </div>
+              <div class="uz-plate-region">01</div>
+              <div class="uz-plate-sep"></div>
+              <div class="uz-plate-body">
+                <span class="plate-letter">A</span>
+                <span class="plate-digits">777</span>
+                <span class="plate-letters">AA</span>
+              </div>
+            </div>
+            <div class="hero-overlay-meta">
+              <span>Joriy taklif: <strong id="heroFeaturedPrice">85 000 000 so‘m</strong></span>
+              <a href="#catalog" class="inline-gold-link">Lotga o‘tish →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATISTICS SECTION -->
+  <section class="stats-section" id="stats">
+    <div class="container">
+      <div class="stats-grid" id="statsGrid">
+        <div class="stat-card">
+          <div class="stat-icon">🔢</div>
+          <div class="stat-value" id="statTotalPlates">0</div>
+          <div class="stat-label">Jami raqamlar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">⚡</div>
+          <div class="stat-value" id="statActiveAuctions">0</div>
+          <div class="stat-label">Faol auksionlar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="statParticipants">0</div>
+          <div class="stat-label">Ishtirokchilar</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🏆</div>
+          <div class="stat-value" id="statCompletedDeals">0</div>
+          <div class="stat-label">Yakunlangan savdolar</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CATALOG + SEARCH & FILTER -->
+  <section class="section catalog-section" id="catalog">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">AVTO RAQAMLAR KATALOGI</span>
+        <h2 class="section-title">Davlat raqamlari katalogi va qidiruv</h2>
+        <p class="section-desc">
+          Raqam kombinatsiyasi yoki viloyat kodi bo‘yicha qidiring, narx yoki auksion holati bo‘yicha saralang va taklif bering.
+        </p>
+      </div>
+
+      <!-- FILTER PANEL -->
+      <div class="filter-box">
+        <div class="filter-grid">
+          <div class="form-group">
+            <label for="searchCombination">Kombinatsiya bo‘yicha qidiruv</label>
+            <input
+              type="text"
+              id="searchCombination"
+              class="form-control"
+              placeholder="Masalan: 777, A 777 AA, 001..."
+            />
+          </div>
+
+          <div class="form-group">
+            <label for="filterRegion">Viloyat kodi</label>
+            <select id="filterRegion" class="form-control">
+              <option value="ALL">Barcha viloyatlar</option>
+              <option value="01">01 — Toshkent shahri</option>
+              <option value="10">10 — Toshkent viloyati</option>
+              <option value="20">20 — Sirdaryo viloyati</option>
+              <option value="25">25 — Jizzax viloyati</option>
+              <option value="30">30 — Samarqand viloyati</option>
+              <option value="40">40 — Farg‘ona viloyati</option>
+              <option value="50">50 — Namangan viloyati</option>
+              <option value="60">60 — Andijon viloyati</option>
+              <option value="70">70 — Qashqadaryo viloyati</option>
+              <option value="75">75 — Surxondaryo viloyati</option>
+              <option value="80">80 — Buxoro viloyati</option>
+              <option value="85">85 — Navoiy viloyati</option>
+              <option value="90">90 — Xorazm viloyati</option>
+              <option value="95">95 — Qoraqalpog‘iston Resp.</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="filterStatus">Auksion holati</label>
+            <select id="filterStatus" class="form-control">
+              <option value="ALL">Barcha holatlar</option>
+              <option value="ACTIVE">Auksiondagi raqamlar (Faol)</option>
+              <option value="ENDED">Tugagan auksionlar</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="sortBy">Narx va tartib bo‘yicha saralash</label>
+            <select id="sortBy" class="form-control">
+              <option value="FEATURED">Tavsiya etilgan</option>
+              <option value="PRICE_ASC">Eng arzon raqamlar</option>
+              <option value="PRICE_DESC">Eng qimmat raqamlar</option>
+              <option value="TIME_ASC">Tez tugaydiganlar</option>
+            </select>
+          </div>
+        </div>
+
+        <div class="filter-footer">
+          <div class="quick-chips">
+            <button type="button" class="chip-btn active" data-quick="ALL">Barchasi</button>
+            <button type="button" class="chip-btn" data-quick="ACTIVE">Faol auksionlar</button>
+            <button type="button" class="chip-btn" data-quick="ENDED">Tugaganlar</button>
+            <button type="button" class="chip-btn" data-quick="CHEAP">Eng arzon</button>
+            <button type="button" class="chip-btn" data-quick="EXPENSIVE">Eng qimmat</button>
+          </div>
+          <div class="filter-actions-right">
+            <span class="result-count" id="catalogResultCount">0 ta raqam topildi</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Tozalash</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- PLATES GRID -->
+      <div class="plates-grid" id="platesGrid"></div>
+    </div>
+  </section>
+
+  <!-- ELECTRONIC AUCTION LIVE MONITOR SECTION -->
+  <section class="section auction-section" id="auctions">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">ELEKTRON AUKSION</span>
+        <h2 class="section-title">Jonli demo auksion jarayoni va taklif berish</h2>
+        <p class="section-desc">
+          Faol lotni tanlang, boshlang‘ich va joriy narxni solishtiring, ishtirokchilar takliflari simulyatsiyasini kuzating va o‘z taklifingizni yuboring.
+        </p>
+      </div>
+
+      <div class="auction-workspace">
+        <div class="auction-lots-column">
+          <h3 class="sub-panel-title">Faol auksion lotlari</h3>
+          <div class="auction-lots-list" id="auctionLotsList"></div>
+        </div>
+
+        <div class="auction-stage-column" id="auctionStage"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- NUMBER CONSTRUCTOR SECTION -->
+  <section class="section constructor-section" id="constructor">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">RAQAM TANLASH KONSTRUKTORI</span>
+        <h2 class="section-title">O‘zingizning avtomobil raqamingizni yarating</h2>
+        <p class="section-desc">
+          Viloyat kodi, son qismi va harflarni tanlang — raqam real vaqt rejimida O‘zbekiston davlat raqami maketida aks etadi.
+        </p>
+      </div>
+
+      <div class="constructor-grid">
+        <div class="constructor-controls card-surface">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="constRegion">Viloyat kodini tanlang</label>
+              <select id="constRegion" class="form-control">
+                <option value="01">01 — Toshkent shahri</option>
+                <option value="10">10 — Toshkent viloyati</option>
+                <option value="20">20 — Sirdaryo viloyati</option>
+                <option value="25">25 — Jizzax viloyati</option>
+                <option value="30">30 — Samarqand viloyati</option>
+                <option value="40">40 — Farg‘ona viloyati</option>
+                <option value="50">50 — Namangan viloyati</option>
+                <option value="60">60 — Andijon viloyati</option>
+                <option value="70">70 — Qashqadaryo viloyati</option>
+                <option value="75">75 — Surxondaryo viloyati</option>
+                <option value="80">80 — Buxoro viloyati</option>
+                <option value="85">85 — Navoiy viloyati</option>
+                <option value="90">90 — Xorazm viloyati</option>
+                <option value="95">95 — Qoraqalpog‘iston Resp.</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="constDigits">Son qismi (3 xonali: 001–999)</label>
+              <input
+                type="text"
+                id="constDigits"
+                class="form-control"
+                maxlength="3"
+                value="777"
+                placeholder="777"
+              />
+            </div>
+          </div>
+
+          <div class="form-grid-3">
+            <div class="form-group">
+              <label for="constFirstLetter">1-harf (seriya)</label>
+              <select id="constFirstLetter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="constSecondLetter">2-harf</label>
+              <select id="constSecondLetter" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="constThirdLetter">3-harf</label>
+              <select id="constThirdLetter" class="form-control"></select>
+            </div>
+          </div>
+
+          <div class="preset-row">
+            <span class="preset-label">Tezkor shablonlar:</span>
+            <button type="button" class="mini-preset-btn" data-preset="01|A|777|AA">01 | A 777 AA</button>
+            <button type="button" class="mini-preset-btn" data-preset="60|A|888|AA">60 | A 888 AA</button>
+            <button type="button" class="mini-preset-btn" data-preset="30|M|777|MM">30 | M 777 MM</button>
+            <button type="button" class="mini-preset-btn" data-preset="10|D|111|DD">10 | D 111 DD</button>
+          </div>
+        </div>
+
+        <div class="constructor-preview card-surface">
+          <div class="preview-top-row">
+            <span class="preview-badge" id="constCategoryBadge">VIP / KO‘ZGU KOMBINATSIYA</span>
+            <span class="preview-region-name" id="constRegionName">Toshkent shahri</span>
+          </div>
+
+          <div class="preview-plate-wrap">
+            <div class="uz-plate uz-plate-lg" id="constructorPlate">
+              <div class="uz-plate-left">
+                <span class="uz-flag-bar">
+                  <i class="f-blue"></i>
+                  <i class="f-white"></i>
+                  <i class="f-green"></i>
+                </span>
+                <span class="uz-code-text">UZ</span>
+              </div>
+              <div class="uz-plate-region" id="previewRegion">01</div>
+              <div class="uz-plate-sep"></div>
+              <div class="uz-plate-body">
+                <span class="plate-letter" id="previewL1">A</span>
+                <span class="plate-digits" id="previewDigits">777</span>
+                <span class="plate-letters" id="previewL23">AA</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="constructor-estimate">
+            <div>
+              <small>Taxminiy boshlang‘ich baho (demo)</small>
+              <strong id="constEstimatedPrice">45 000 000 so‘m</strong>
+            </div>
+            <div class="constructor-btns">
+              <button type="button" class="btn btn-outline-navy btn-sm" id="saveConstructedToSavedBtn">
+                Tanlanganlarga saqlash
+              </button>
+              <button type="button" class="btn btn-gold btn-sm" id="createAuctionFromConstructBtn">
+                Auksionga qo‘shish (Demo)
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- RULES, ABOUT & CONTACT -->
+  <section class="section info-section" id="rules">
+    <div class="container">
+      <div class="info-grid-3">
+        <div class="info-card card-surface">
+          <span class="card-kicker">01 • AUKSION QOIDALARI</span>
+          <h3>Elektron savdo tartibi</h3>
+          <ul class="styled-list">
+            <li>Ishtirokchi kirish yoki ro‘yxatdan o‘tish orqali demo profilini faollashtiradi.</li>
+            <li>Har bir yangi taklif joriy narxdan belgilangan minimal qadamda yuqori bo‘lishi kerak.</li>
+            <li>Taymer yakunlangach eng yuqori taklif egasi g‘olib deb topiladi.</li>
+            <li>To‘lov interfeysi Click, Payme, Uzum Bank va bank kartalari uchun sinov rejimida ishlaydi.</li>
+          </ul>
+        </div>
+
+        <div class="info-card card-surface" id="about">
+          <span class="card-kicker">02 • BIZ HAQIMIZDA</span>
+          <h3>Ishonchli raqamli tajriba</h3>
+          <p class="card-text">
+            <strong>AUTO AUCTION</strong> — O‘zbekiston hududiy kodlari asosida avtomobil davlat raqamlarini qidirish,
+            vizual konstruktor yordamida sinab ko‘rish va elektron auksion jarayonini o‘rganish uchun yaratilgan zamonaviy veb-ilova.
+          </p>
+          <p class="card-text muted-note">
+            Eslatma: Ushbu loyiha to‘liq frontend (HTML5, CSS3, Vanilla JS) asosida ishlaydi va barcha savdo, to‘lov hamda admin amallari simulyatsiya (demo) rejimida bajariladi.
+          </p>
+        </div>
+
+        <div class="info-card card-surface" id="contact">
+          <span class="card-kicker">03 • ALOQA MARKAZI</span>
+          <h3>Savol va murojaatlar</h3>
+          <div class="contact-details">
+            <p><strong>Manzil:</strong> Toshkent sh., Yunusobod tumani, Amir Temur shoh ko‘chasi, 108</p>
+            <p><strong>Ish vaqti:</strong> Dushanba – Shanba, 09:00 – 18:00</p>
+            <p><strong>Telefon:</strong> +998 (71) 200-45-67</p>
+            <p><strong>Elektron pochta:</strong> support@autoauction-demo.uz</p>
+          </div>
+          <button type="button" class="btn btn-outline-navy btn-sm mt-12" id="openContactModalBtn">
+            Xabar yuborish
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-logo">
+          <span class="logo-mark">
+            <span class="logo-uz">UZ</span>
+            <span class="logo-plate-mini">01 | A 777 AA</span>
+          </span>
+          <span class="logo-text-group">
+            <strong class="logo-title">AUTO AUCTION</strong>
+            <small class="logo-sub">ELEKTRON AUKSION</small>
+          </span>
+        </div>
+        <p class="footer-desc">
+          Avtomobil davlat raqamlarini qulay tanlash va elektron auksion jarayonini kuzatish platformasi (Demo).
+        </p>
+      </div>
+
+      <div>
+        <h4>Bo‘limlar</h4>
+        <ul class="footer-links">
+          <li><a href="#home">Bosh sahifa</a></li>
+          <li><a href="#catalog">Raqamlar katalogi</a></li>
+          <li><a href="#auctions">Auksionlar</a></li>
+          <li><a href="#constructor">Raqam konstruktori</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Xizmatlar</h4>
+        <ul class="footer-links">
+          <li><a href="#rules">Auksion qoidalari</a></li>
+          <li><a href="#about">Biz haqimizda</a></li>
+          <li><button type="button" class="footer-link-btn" id="footerPaymentBtn">To‘lov bo‘limi (Demo)</button></li>
+          <li><button type="button" class="footer-link-btn" id="footerAdminBtn">Admin panel</button></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4>Axborot</h4>
+        <p class="footer-small">
+          Barcha ma’lumotlar brauzer xotirasida (LocalStorage) demo rejimida saqlanadi.
+        </p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <span>© 2026 AUTO AUCTION. Barcha huquqlar himoyalangan.</span>
+        <span>HTML5 • CSS3 • Vanilla JavaScript (Demo)</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= MODALS ================= -->
+
+  <!-- 1. PLATE DETAIL MODAL -->
+  <div class="modal-backdrop" id="detailModal" aria-hidden="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>Lot tafsilotlari</h3>
+        <button type="button" class="modal-close" data-close-modal="detailModal">&times;</button>
+      </div>
+      <div class="modal-body" id="detailModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 2. BID MODAL -->
+  <div class="modal-backdrop" id="bidModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Auksionda taklif berish</h3>
+        <button type="button" class="modal-close" data-close-modal="bidModal">&times;</button>
+      </div>
+      <form class="modal-body" id="bidModalForm">
+        <div id="bidLotSummary" class="bid-lot-box"></div>
+        <div class="form-group">
+          <label for="bidAmountInput">Sizning taklifingiz (so‘m)</label>
+          <input type="number" id="bidAmountInput" class="form-control" required min="100000" step="100000" />
+          <small class="form-hint" id="bidMinHint"></small>
+        </div>
+        <div class="quick-bid-buttons" id="quickBidButtons"></div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="bidModal">Bekor qilish</button>
+          <button type="submit" class="btn btn-gold">Taklifni yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. AUTH MODAL (LOGIN & REGISTER) -->
+  <div class="modal-backdrop" id="authModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" id="tabLoginBtn">Kirish</button>
+          <button type="button" class="auth-tab" id="tabRegisterBtn">Ro‘yxatdan o‘tish</button>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="authModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="demo-notice-bar">
+          Frontend demo autentifikatsiya: ma’lumotlar brauzerda mahalliy saqlanadi.
+        </div>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" novalidate>
+          <div class="form-group">
+            <label for="loginPhone">Telefon raqami</label>
+            <input type="tel" id="loginPhone" class="form-control" placeholder="+998 90 123 45 67" required />
+            <small class="error-text" id="loginPhoneError"></small>
+          </div>
+          <div class="form-group">
+            <label for="loginPassword">Parol</label>
+            <input type="password" id="loginPassword" class="form-control" placeholder="Kamida 6 belgi" required />
+            <small class="error-text" id="loginPasswordError"></small>
+          </div>
+          <button type="submit" class="btn btn-navy btn-block">Kirish</button>
+        </form>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" class="hidden" novalidate>
+          <div class="form-group">
+            <label for="regFullName">Ism va familiya</label>
+            <input type="text" id="regFullName" class="form-control" placeholder="Masalan: Azizbek Karimov" required />
+            <small class="error-text" id="regNameError"></small>
+          </div>
+          <div class="form-group">
+            <label for="regPhone">Telefon raqami</label>
+            <input type="tel" id="regPhone" class="form-control" placeholder="+998 90 123 45 67" required />
+            <small class="error-text" id="regPhoneError"></small>
+          </div>
+          <div class="form-group">
+            <label for="regPassword">Parol</label>
+            <input type="password" id="regPassword" class="form-control" placeholder="Kamida 6 belgi" required />
+            <small class="error-text" id="regPassError"></small>
+          </div>
+          <div class="form-group">
+            <label for="regPasswordConfirm">Parolni tasdiqlash</label>
+            <input type="password" id="regPasswordConfirm" class="form-control" placeholder="Parolni qayta kiriting" required />
+            <small class="error-text" id="regPassConfirmError"></small>
+          </div>
+          <button type="submit" class="btn btn-gold btn-block">Ro‘yxatdan o‘tish</button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- 4. PERSONAL CABINET MODAL -->
+  <div class="modal-backdrop" id="cabinetModal" aria-hidden="true">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <h3>Shaxsiy kabinet (Demo)</h3>
+        <button type="button" class="modal-close" data-close-modal="cabinetModal">&times;</button>
+      </div>
+      <div class="modal-body" id="cabinetModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 5. PAYMENT MODAL (DEMO) -->
+  <div class="modal-backdrop" id="paymentModal" aria-hidden="true">
+    <div class="modal-card modal-lg">
+      <div class="modal-header">
+        <h3>To‘lov bo‘limi (Demo simulyatsiya)</h3>
+        <button type="button" class="modal-close" data-close-modal="paymentModal">&times;</button>
+      </div>
+      <div class="modal-body">
+        <div class="demo-notice-bar warn-bar">
+          Diqqat: Bu faqat interfeys va sinov (demo) jarayoni. Haqiqiy pul yechilmaydi va bank amaliyoti bajarilmaydi.
+        </div>
+
+        <div class="payment-methods-grid" id="paymentMethodsGrid">
+          <button type="button" class="pay-method-card active" data-method="Click">
+            <span class="pay-brand pay-click">CLICK</span>
+            <small>Click Up / Mobile</small>
+          </button>
+          <button type="button" class="pay-method-card" data-method="Payme">
+            <span class="pay-brand pay-payme">Payme</span>
+            <small>Payme to‘lov tizimi</small>
+          </button>
+          <button type="button" class="pay-method-card" data-method="Uzum Bank">
+            <span class="pay-brand pay-uzum">Uzum Bank</span>
+            <small>Uzum ekosistema</small>
+          </button>
+          <button type="button" class="pay-method-card" data-method="Bank kartasi">
+            <span class="pay-brand pay-card">VISA / HUMO / UZCARD</span>
+            <small>Bank kartasi orqali</small>
+          </button>
+        </div>
+
+        <form id="demoPaymentForm" class="mt-16">
+          <div class="form-grid-2">
+            <div class="form-group">
+              <label for="payLotSelect">Auksion loti yoki zakalat</label>
+              <select id="payLotSelect" class="form-control"></select>
+            </div>
+            <div class="form-group">
+              <label for="payAmountInput">To‘lov summasi (so‘m)</label>
+              <input type="number" id="payAmountInput" class="form-control" value="5000000" min="100000" step="100000" required />
+            </div>
+          </div>
+
+          <div class="form-grid-2" id="cardFieldsBox">
+            <div class="form-group">
+              <label for="payCardNumber">Demo karta raqami</label>
+              <input type="text" id="payCardNumber" class="form-control" placeholder="8600 0000 0000 0000" maxlength="19" />
+            </div>
+            <div class="form-group">
+              <label for="payPhoneOrHolder">Telefon / Karta egasi (Demo)</label>
+              <input type="text" id="payPhoneOrHolder" class="form-control" placeholder="+998 90 123 45 67" />
+            </div>
+          </div>
+
+          <div class="modal-footer-actions">
+            <button type="button" class="btn btn-ghost" data-close-modal="paymentModal">Yopish</button>
+            <button type="submit" class="btn btn-gold">Demo to‘lovni amalga oshirish</button>
+          </div>
+        </form>
+
+        <div id="paymentReceiptBox" class="receipt-box hidden"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 6. ADMIN PANEL MODAL -->
+  <div class="modal-backdrop" id="adminModal" aria-hidden="true">
+    <div class="modal-card modal-xl">
+      <div class="modal-header">
+        <div>
+          <h3>Admin Panel — Demo boshqaruv interfeysi</h3>
+          <small class="muted-note">Frontend demo: haqiqiy xavfsiz admin vakolatlari mavjud emas</small>
+        </div>
+        <button type="button" class="modal-close" data-close-modal="adminModal">&times;</button>
+      </div>
+      <div class="modal-body" id="adminModalBody"></div>
+    </div>
+  </div>
+
+  <!-- 7. CONTACT MODAL -->
+  <div class="modal-backdrop" id="contactModal" aria-hidden="true">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>Murojaat yuborish</h3>
+        <button type="button" class="modal-close" data-close-modal="contactModal">&times;</button>
+      </div>
+      <form class="modal-body" id="contactForm">
+        <div class="form-group">
+          <label for="contactName">Ismingiz</label>
+          <input type="text" id="contactName" class="form-control" required placeholder="Ismingizni kiriting" />
+        </div>
+        <div class="form-group">
+          <label for="contactPhone">Telefon yoki email</label>
+          <input type="text" id="contactPhone" class="form-control" required placeholder="+998 90 000 00 00" />
+        </div>
+        <div class="form-group">
+          <label for="contactMessage">Xabar matni</label>
+          <textarea id="contactMessage" rows="3" class="form-control" required placeholder="Savolingizni yozing..."></textarea>
+        </div>
+        <div class="modal-footer-actions">
+          <button type="button" class="btn btn-ghost" data-close-modal="contactModal">Bekor qilish</button>
+          <button type="submit" class="btn btn-gold">Yuborish</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <script src="./data.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
